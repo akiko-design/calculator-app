@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暗算トレーニングアプリ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>暗算トレーニング</h1>
+            <p>スキマ時間で脳を鍛えよう</p>
+        </header>
+
+        <main>
+            <div class="controls card">
+                <div class="control-group">
+                    <label for="category">計算の種類:</label>
+                    <select id="category">
+                        <option value="addition">足し算</option>
+                        <option value="subtraction">引き算</option>
+                        <option value="multiplication">掛け算</option>
+                        <option value="division">割り算</option>
+                        <option value="discount">割引計算</option>
+                        <option value="tax">税込計算</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="difficulty">難易度:</label>
+                    <select id="difficulty">
+                        <option value="easy">簡単</option>
+                        <option value="normal" selected>普通</option>
+                        <option value="hard">難しい</option>
+                    </select>
+                </div>
+
+                <button id="generate-btn" class="primary-btn">問題を生成</button>
+            </div>
+
+            <div class="problem-area card">
+                <h2 id="problem-text">ボタンを押して問題を生成してください</h2>
+            </div>
+
+            <div class="answer-area card">
+                <div class="input-group">
+                    <input type="number" id="answer-input" placeholder="答えを入力" inputmode="numeric" pattern="[0-9]*" disabled>
+                </div>
+                
+                <div class="button-group">
+                    <button id="hint-btn" class="secondary-btn" disabled>ヒントを見る</button>
+                    <button id="check-btn" class="primary-btn" disabled>答え合わせ</button>
+                </div>
+
+                <div id="hint-area" class="hint-container hidden">
+                    <h3>ヒント</h3>
+                    <ul id="hint-list"></ul>
+                </div>
+
+                <div id="result-area" class="result-message hidden"></div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
